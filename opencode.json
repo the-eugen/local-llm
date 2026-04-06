@@ -1,0 +1,66 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "tui": {
+      "show_token_usage": true,
+      "token_reports": true
+  },
+  "provider": {
+    "loh-vllm": {
+      "npm": "@ai-sdk/openai-compatible",
+      "name": "LOH-VLLM",
+      "options": {
+        "baseURL": "http://h.koteyur.dev:1984/v1",
+        "apiKey": "fe3a3a7a15d77b669ab20aaafb2f72c3",
+      },
+      "models": {
+        "qwen-35b-a3b-fp8": {
+          "name": "Qwen3.5-35B-A3B-FP8",
+          "options": { "max_tokens": 8192 }
+        },
+        "qwen-27b-fp8": {
+          "name": "Qwen3.5-27B-FP8",
+          "options": { "max_tokens": 8192 }
+        },
+        "gemma-4-31B-it-reasoning": {
+          "name": "gemma-4-31B-it (high reasoning)",
+          "tool_call": true,
+          "systemPrompt": "<|think|> You are a highly analytical coding assistant. Think deeply, verify your logic, and explore edge cases before providing code. Be concise and to the point. Use the project rules in AGENTS.md",
+          "capabilities": ["reasoning", "tools"],
+          "limit": {
+            "context":131072,
+            "output":16384
+          }
+        },
+        "gemma-4-31B-it": {
+          "name": "gemma-4-31B-it",
+          "tool_call": true,
+          "systemPrompt": "You are a coding assistant. Provide direct answers without extended internal reasoning. Be concise and to the point. Use the project rules in AGENTS.md",
+          "limit": {
+            "context":131072,
+            "output":8192
+          }
+        },
+        "gemma-4-26B-A4B-it-reasoning": {
+          "name": "gemma-4-26B-A4B-it (reasoning)",
+          "tool_call": true,
+          "systemPrompt": "<|think|> You are a highly analytical coding assistant. Think deeply, verify your logic, and explore edge cases before providing code. Be concise and to the point. Use the project rules in AGENTS.md",
+          "capabilities": ["reasoning", "tools"],
+          "limit": {
+            "context":131072,
+            "output":8192
+          }
+        },
+        "gemma-4-26B-A4B-it": {
+          "name": "gemma-4-26B-A4B-it",
+          "tool_call": true,
+          "systemPrompt": "You are a coding assistant. Provide direct answers without extended internal reasoning. Be concise and to the point. Use the project rules in AGENTS.md",
+          "limit": {
+            "context":131072,
+            "output":8192
+          }
+        }
+      }
+    }
+  },
+  "model": "LOH-VLLM/gemma-4-26B-A4B-it"
+}
